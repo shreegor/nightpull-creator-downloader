@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><title>NIGHTPULL — Creator Video Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header><a class="brand" href="/"><span class="mark">N</span>NIGHT<span>PULL</span></a><div class="status"><i></i> CREATOR VIDEO STUDIO</div></header>
+<main>
+<div class="eyebrow">YOUR MEDIA. YOUR QUALITY.</div>
+<h1>Make every frame<br><em>look its best.</em></h1>
+<p class="sub">Convert videos you own or are authorized to use. Choose an output resolution and save your processed MP4.</p>
+<section class="panel">
+<div class="panel-top"><div><small>VIDEO CONVERTER</small><h2>Prepare your video</h2></div><div class="symbol">↗</div></div>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form action="/process" method="post" enctype="multipart/form-data" id="form">
+<label class="field-label" for="video_file">UPLOAD A VIDEO FILE</label>
+<div class="filebox"><input type="file" id="video_file" name="video_file" accept="video/*"><span>Choose a video from your phone</span></div>
+<div class="or"><span>OR USE A DIRECT VIDEO FILE URL</span></div>
+<label class="sr" for="url">Direct video URL</label>
+<input class="url" type="url" id="url" name="url" placeholder="https://example.com/my-video.mp4">
+<p class="hint">Use a direct media-file link, not a YouTube watch-page link.</p>
+<div class="quality-head"><label class="field-label">OUTPUT QUALITY</label><span>MP4 · H.264</span></div>
+<div class="qualities">
+<label class="quality"><input type="radio" name="quality" value="480p"><span><b>480p</b><small>SD</small></span></label>
+<label class="quality"><input type="radio" name="quality" value="720p"><span><b>720p</b><small>HD</small></span></label>
+<label class="quality selected"><input type="radio" name="quality" value="1080p" checked><span><b>1080p</b><small>FULL HD</small></span></label>
+<label class="quality"><input type="radio" name="quality" value="4K"><span><b>4K</b><small>ULTRA HD</small></span></label>
+</div>
+<p class="hint">The converter only scales down when needed. It cannot create detail that is not in the original video.</p>
+<button class="submit" type="submit" id="submit">Convert &amp; download <span>↓</span></button>
+</form>
+<div class="footnote">Files are processed temporarily on the server. Avoid uploading private or sensitive videos.</div>
+</section>
+<section class="features">
+<article><b>01 / CHOOSE SOURCE</b><h3>Upload or direct link</h3><p>Use a local video file or a public direct video-file URL.</p></article>
+<article><b>02 / PICK QUALITY</b><h3>480p to 4K</h3><p>Choose a target output size supported by your source.</p></article>
+<article><b>03 / SAVE MP4</b><h3>Creator-ready export</h3><p>Download an MP4 encoded for broad device compatibility.</p></article>
+</section>
+<p class="legal">NIGHTPULL does not download YouTube watch-page URLs, bypass DRM, or defeat platform restrictions. Use only content you own or have permission to process.</p>
+</main>
+<footer><span>© 2026 NIGHTPULL</span><span>CREATED FOR THE CREATOR COMMUNITY</span></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
