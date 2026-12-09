@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: nightpull-creator-downloader
+    runtime: docker
+    plan: free
+    healthCheckPath: /
